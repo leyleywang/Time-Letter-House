@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>时光信笺 - 给未来的一封信</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/letter-templates.css">
+    <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="header">
+            <h1 class="title">
+                <span class="icon">✉️</span>
+                <span>时光信笺</span>
+            </h1>
+            <p class="subtitle">给未来写一封信，让时光替你保存</p>
+        </header>
+
+        <main class="main-content">
+            <div class="steps-container">
+                <div class="step-indicator">
+                    <div class="step active" data-step="1">
+                        <span class="step-number">1</span>
+                        <span class="step-label">写封信</span>
+                    </div>
+                    <div class="step-line"></div>
+                    <div class="step" data-step="2">
+                        <span class="step-number">2</span>
+                        <span class="step-label">选信纸</span>
+                    </div>
+                    <div class="step-line"></div>
+                    <div class="step" data-step="3">
+                        <span class="step-number">3</span>
+                        <span class="step-label">设定时</span>
+                    </div>
+                    <div class="step-line"></div>
+                    <div class="step" data-step="4">
+                        <span class="step-number">4</span>
+                        <span class="step-label">送出去</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-container">
+                <div class="step-content active" id="step1">
+                    <div class="form-group">
+                        <label for="recipient-email" class="form-label">收信人邮箱</label>
+                        <input type="email" id="recipient-email" class="form-input" placeholder="future@example.com">
+                        <p class="form-hint">这封信将在指定日期发送到这个邮箱</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="recipient-name" class="form-label">收信人称呼</label>
+                        <input type="text" id="recipient-name" class="form-input" placeholder="给未来的自己">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="letter-subject" class="form-label">信件主题</label>
+                        <input type="text" id="letter-subject" class="form-input" placeholder="致未来的一封信">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="letter-content" class="form-label">信件内容</label>
+                        <textarea id="letter-content" class="form-textarea" placeholder="亲爱的未来的我：
+
+展信佳...
+
+此刻的我正在写下这封信，想要告诉你一些事情...
+
+愿你安好，
+现在的我"></textarea>
+                        <div class="character-count">
+                            <span id="char-count">0</span> / 5000 字
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">匿名发送</label>
+                        <div class="toggle-switch">
+                            <input type="checkbox" id="anonymous-send" class="toggle-input">
+                            <label for="anonymous-send" class="toggle-label"></label>
+                        </div>
+                        <p class="form-hint">如果开启，收信人将看不到您的信息</p>
+                    </div>
+
+                    <div class="step-navigation">
+                        <button class="btn btn-primary" id="to-step2">下一步：选择信纸</button>
+                    </div>
+                </div>
+
+                <div class="step-content" id="step2">
+                    <h2 class="step-title">选择信纸和装饰</h2>
+
+                    <div class="template-section">
+                        <h3 class="section-title">信纸样式</h3>
+                        <div class="template-grid" id="letter-templates">
+                        </div>
+                    </div>
+
+                    <div class="template-section">
+                        <h3 class="section-title">信封样式</h3>
+                        <div class="template-grid" id="envelope-templates">
+                        </div>
+                    </div>
+
+                    <div class="template-section">
+                        <h3 class="section-title">邮票装饰</h3>
+                        <div class="template-grid" id="stamp-templates">
+                        </div>
+                    </div>
+
+                    <div class="template-section">
+                        <h3 class="section-title">火漆印章</h3>
+                        <div class="template-grid" id="wax-seal-templates">
+                        </div>
+                    </div>
+
+                    <div class="step-navigation">
+                        <button class="btn btn-secondary" id="back-step1">上一步</button>
+                        <button class="btn btn-primary" id="to-step3">下一步：设置时间</button>
+                    </div>
+                </div>
+
+                <div class="step-content" id="step3">
+                    <h2 class="step-title">设定送达时间</h2>
+                    <p class="step-description">选择这封信何时送达给收信人</p>
+
+                    <div class="time-options">
+                        <div class="time-option" data-time="1min">
+                            <div class="time-icon">⏱️</div>
+                            <div class="time-text">
+                                <span class="time-value">1分钟</span>
+                                <span class="time-desc">测试用</span>
+                            </div>
+                        </div>
+                        <div class="time-option" data-time="1hour">
+                            <div class="time-icon">⏰</div>
+                            <div class="time-text">
+                                <span class="time-value">1小时</span>
+                                <span class="time-desc">短期待望</span>
+                            </div>
+                        </div>
+                        <div class="time-option" data-time="1day">
+                            <div class="time-icon">🌅</div>
+                            <div class="time-text">
+                                <span class="time-value">1天后</span>
+                                <span class="time-desc">明天的信</span>
+                            </div>
+                        </div>
+                        <div class="time-option" data-time="1month">
+                            <div class="time-icon">🌙</div>
+                            <div class="time-text">
+                                <span class="time-value">1个月</span>
+                                <span class="time-desc">下月收到</span>
+                            </div>
+                        </div>
+                        <div class="time-option active" data-time="1year">
+                            <div class="time-icon">🌟</div>
+                            <div class="time-text">
+                                <span class="time-value">1年后</span>
+                                <span class="time-desc">年度来信</span>
+                            </div>
+                        </div>
+                        <div class="time-option" data-time="5years">
+                            <div class="time-icon">✨</div>
+                            <div class="time-text">
+                                <span class="time-value">5年后</span>
+                                <span class="time-desc">时光礼物</span>
+                            </div>
+                        </div>
+                        <div class="time-option" data-time="custom">
+                            <div class="time-icon">📅</div>
+                            <div class="time-text">
+                                <span class="time-value">自定义</span>
+                                <span class="time-desc">任意日期</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="custom-date-section" id="custom-date-section" style="display: none;">
+                        <div class="form-group">
+                            <label for="custom-date" class="form-label">选择日期</label>
+                            <input type="date" id="custom-date" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label for="custom-time" class="form-label">选择时间</label>
+                            <input type="time" id="custom-time" class="form-input" value="09:00">
+                        </div>
+                    </div>
+
+                    <div class="time-preview">
+                        <h3>送达时间预览</h3>
+                        <div class="preview-date" id="preview-date">2027年4月30日 上午9:00</div>
+                        <p class="preview-hint">这封信将在未来的这一天，准时送到收信人的邮箱</p>
+                    </div>
+
+                    <div class="step-navigation">
+                        <button class="btn btn-secondary" id="back-step2">上一步</button>
+                        <button class="btn btn-primary" id="to-step4">下一步：预览发送</button>
+                    </div>
+                </div>
+
+                <div class="step-content" id="step4">
+                    <h2 class="step-title">预览并发送</h2>
+                    <p class="step-description">请确认您的信件内容，然后发送给未来</p>
+
+                    <div class="letter-preview">
+                        <div class="envelope-preview" id="envelope-preview">
+                            <div class="stamp-preview" id="stamp-preview"></div>
+                            <div class="wax-seal-preview" id="wax-seal-preview"></div>
+                            <div class="recipient-address">
+                                <p id="preview-recipient-name">给未来的自己</p>
+                                <p id="preview-recipient-email">future@example.com</p>
+                            </div>
+                        </div>
+
+                        <div class="letter-preview-content" id="letter-preview-content">
+                            <div class="letter-header">
+                                <div class="letter-date" id="preview-send-date">写于 2026年4月30日</div>
+                            </div>
+                            <div class="letter-body" id="preview-letter-body">
+                                亲爱的未来的我：<br><br>
+                                展信佳...<br><br>
+                                此刻的我正在写下这封信...
+                            </div>
+                            <div class="letter-footer">
+                                <div class="sender-name" id="preview-sender">—— 现在的我</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="send-info">
+                        <div class="info-item">
+                            <span class="info-label">加密存储</span>
+                            <span class="info-value" style="color: #4CAF50;">已启用 🔒</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">送达时间</span>
+                            <span class="info-value" id="info-delivery-time">2027年4月30日 上午9:00</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">匿名发送</span>
+                            <span class="info-value" id="info-anonymous">否</span>
+                        </div>
+                    </div>
+
+                    <div class="step-navigation">
+                        <button class="btn btn-secondary" id="back-step3">上一步</button>
+                        <button class="btn btn-primary btn-large" id="send-letter">
+                            <span class="btn-icon">✉️</span>
+                            发送给未来
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>时光信笺 · 让时光替你保存最珍贵的记忆</p>
+        </footer>
+    </div>
+
+    <div class="success-modal" id="success-modal">
+        <div class="modal-content">
+            <div class="modal-icon">✨</div>
+            <h2 class="modal-title">信件已发送！</h2>
+            <p class="modal-message">您的信件已被加密保存，将在约定的时间送到收信人手中。</p>
+            <div class="modal-info">
+                <p>📧 收信人：<span id="modal-recipient">future@example.com</span></p>
+                <p>📅 送达时间：<span id="modal-delivery-time">2027年4月30日 上午9:00</span></p>
+                <p>🔒 信件ID：<span id="modal-letter-id">TLH-XXXX-XXXX</span></p>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-primary" id="write-another">再写一封</button>
+                <button class="btn btn-secondary" id="close-modal">关闭</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
