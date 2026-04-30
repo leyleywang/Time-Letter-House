@@ -5,17 +5,17 @@
 }
 
 :root {
-    --primary-color: #e8b4b8;
-    --primary-light: #f4d3d6;
-    --primary-dark: #d49a9f;
+    --primary-color: #c87a7f;
+    --primary-light: #e8b4b8;
+    --primary-dark: #a85a5f;
     --secondary-color: #a8d5ba;
     --accent-color: #f5c6a8;
-    --text-color: #5a4a4a;
-    --text-light: #8a7a7a;
+    --text-color: #3a2a2a;
+    --text-light: #5a4a4a;
     --bg-color: #fff5f5;
     --card-bg: #ffffff;
     --border-color: #f0e0e0;
-    --shadow-color: rgba(232, 180, 184, 0.2);
+    --shadow-color: rgba(200, 122, 127, 0.3);
     --success-color: #4CAF50;
     --warning-color: #FF9800;
     --error-color: #f44336;
@@ -643,10 +643,11 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    gap: 8px;
-    padding: 10px;
+    justify-content: space-between;
+    gap: 5px;
+    padding: 12px 8px;
     background: var(--card-bg);
+    min-height: 120px;
 }
 
 .template-item:hover {
@@ -661,13 +662,20 @@ body {
 }
 
 .template-preview {
-    font-size: 2rem;
+    font-size: 1.8rem;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .template-name {
-    font-size: 0.8rem;
-    color: var(--text-light);
+    font-size: 0.75rem;
+    color: var(--text-color);
     text-align: center;
+    font-weight: 500;
+    line-height: 1.2;
+    min-height: 1.8em;
 }
 
 @media (max-width: 768px) {
