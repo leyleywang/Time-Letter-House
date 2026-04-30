@@ -1,0 +1,597 @@
+:root {
+    --paper-cream: #faf6f0;
+    --paper-yellow: #f5e6c8;
+    --paper-blue: #e8f0f5;
+    --paper-pink: #f5e8e8;
+    --paper-green: #e8f5e8;
+    --paper-purple: #f0e8f5;
+    --paper-aged: #e8dcc8;
+    --paper-white: #ffffff;
+    --envelope-brown: #d4c4a8;
+    --envelope-cream: #f0e8dc;
+    --envelope-blue: #c8d4e0;
+    --envelope-pink: #e0c8c8;
+    --envelope-green: #c8e0c8;
+    --stamp-red: #c0392b;
+    --stamp-blue: #2980b9;
+    --stamp-green: #27ae60;
+    --stamp-purple: #8e44ad;
+    --stamp-gold: #d4a017;
+    --wax-red: #c0392b;
+    --wax-burgundy: #8b0000;
+    --wax-gold: #d4a017;
+    --wax-green: #27ae60;
+    --wax-blue: #2980b9;
+}
+
+.letter-template-vintage {
+    background: var(--paper-cream);
+    background-image: 
+        linear-gradient(90deg, transparent 79px, #e8d8c8 79px, #e8d8c8 81px, transparent 81px),
+        linear-gradient(#e8d8c8 1px, transparent 1px);
+    background-size: 100% 2em;
+    box-shadow: inset 0 0 50px rgba(0,0,0,0.05);
+}
+
+.letter-template-aged {
+    background: var(--paper-aged);
+    background-image: 
+        radial-gradient(ellipse at 50% 50%, transparent 60%, rgba(139, 119, 85, 0.1) 100%),
+        linear-gradient(#d4c8a8 1px, transparent 1px);
+    background-size: 100% 2em;
+    box-shadow: inset 0 0 80px rgba(139, 119, 85, 0.2);
+}
+
+.letter-template-romantic {
+    background: var(--paper-pink);
+    background-image: 
+        radial-gradient(circle at 10% 20%, rgba(212, 154, 159, 0.3) 0%, transparent 20%),
+        radial-gradient(circle at 90% 80%, rgba(212, 154, 159, 0.2) 0%, transparent 25%),
+        linear-gradient(#e8d8d8 1px, transparent 1px);
+    background-size: 100% 2em;
+}
+
+.letter-template-fresh {
+    background: var(--paper-green);
+    background-image: 
+        radial-gradient(circle at 5% 15%, rgba(154, 212, 154, 0.2) 0%, transparent 15%),
+        radial-gradient(circle at 95% 85%, rgba(154, 212, 154, 0.2) 0%, transparent 20%),
+        linear-gradient(#c8e0c8 1px, transparent 1px);
+    background-size: 100% 2em;
+}
+
+.letter-template-calm {
+    background: var(--paper-blue);
+    background-image: 
+        radial-gradient(circle at 15% 10%, rgba(154, 184, 212, 0.25) 0%, transparent 20%),
+        radial-gradient(circle at 85% 90%, rgba(154, 184, 212, 0.2) 0%, transparent 25%),
+        linear-gradient(#c8d4e0 1px, transparent 1px);
+    background-size: 100% 2em;
+}
+
+.letter-template-dreamy {
+    background: var(--paper-purple);
+    background-image: 
+        radial-gradient(circle at 20% 20%, rgba(184, 154, 212, 0.2) 0%, transparent 18%),
+        radial-gradient(circle at 80% 80%, rgba(184, 154, 212, 0.15) 0%, transparent 22%),
+        linear-gradient(#d8c8e0 1px, transparent 1px);
+    background-size: 100% 2em;
+}
+
+.letter-template-minimal {
+    background: var(--paper-white);
+    background-image: linear-gradient(#f0f0f0 1px, transparent 1px);
+    background-size: 100% 2em;
+}
+
+.letter-template-warm {
+    background: var(--paper-yellow);
+    background-image: 
+        linear-gradient(45deg, transparent 48%, rgba(212, 184, 154, 0.1) 49%, rgba(212, 184, 154, 0.1) 51%, transparent 52%),
+        linear-gradient(#e8d8b8 1px, transparent 1px);
+    background-size: 20px 20px, 100% 2em;
+}
+
+.envelope-template-classic {
+    background: linear-gradient(135deg, var(--envelope-brown) 0%, #c8b898 100%);
+}
+
+.envelope-template-cream {
+    background: linear-gradient(135deg, var(--envelope-cream) 0%, #e8dcc8 100%);
+}
+
+.envelope-template-blue {
+    background: linear-gradient(135deg, var(--envelope-blue) 0%, #a8b8c8 100%);
+}
+
+.envelope-template-pink {
+    background: linear-gradient(135deg, var(--envelope-pink) 0%, #d8b8b8 100%);
+}
+
+.envelope-template-green {
+    background: linear-gradient(135deg, var(--envelope-green) 0%, #a8c8a8 100%);
+}
+
+.stamp-template-heart {
+    background: linear-gradient(135deg, var(--stamp-red) 0%, #a82020 100%);
+}
+
+.stamp-template-heart::after {
+    content: '❤️';
+}
+
+.stamp-template-star {
+    background: linear-gradient(135deg, var(--stamp-gold) 0%, #a87817 100%);
+}
+
+.stamp-template-star::after {
+    content: '⭐';
+}
+
+.stamp-template-flower {
+    background: linear-gradient(135deg, var(--stamp-pink) 0%, #c87878 100%);
+}
+
+.stamp-template-flower::after {
+    content: '🌸';
+}
+
+.stamp-template-leaf {
+    background: linear-gradient(135deg, var(--stamp-green) 0%, #1a7a3e 100%);
+}
+
+.stamp-template-leaf::after {
+    content: '🍃';
+}
+
+.stamp-template-moon {
+    background: linear-gradient(135deg, var(--stamp-blue) 0%, #1a5a8a 100%);
+}
+
+.stamp-template-moon::after {
+    content: '🌙';
+}
+
+.stamp-template-cloud {
+    background: linear-gradient(135deg, #87CEEB 0%, #5BA0C8 100%);
+}
+
+.stamp-template-cloud::after {
+    content: '☁️';
+}
+
+.stamp-template-sun {
+    background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+}
+
+.stamp-template-sun::after {
+    content: '☀️';
+}
+
+.stamp-template-rainbow {
+    background: linear-gradient(135deg, #FF6B6B 0%, #4ECDC4 50%, #45B7D1 100%);
+}
+
+.stamp-template-rainbow::after {
+    content: '🌈';
+}
+
+.wax-seal-rose {
+    background: radial-gradient(circle, var(--wax-red) 0%, var(--wax-burgundy) 100%);
+}
+
+.wax-seal-rose::after {
+    content: '🌹';
+}
+
+.wax-seal-love {
+    background: radial-gradient(circle, #e74c3c 0%, #c0392b 100%);
+}
+
+.wax-seal-love::after {
+    content: '💕';
+}
+
+.wax-seal-gold {
+    background: radial-gradient(circle, #FFD700 0%, var(--wax-gold) 100%);
+}
+
+.wax-seal-gold::after {
+    content: '✉️';
+}
+
+.wax-seal-emerald {
+    background: radial-gradient(circle, var(--wax-green) 0%, #1a7a3e 100%);
+}
+
+.wax-seal-emerald::after {
+    content: '🌿';
+}
+
+.wax-seal-sapphire {
+    background: radial-gradient(circle, var(--wax-blue) 0%, #1a5a8a 100%);
+}
+
+.wax-seal-sapphire::after {
+    content: '💎';
+}
+
+.wax-seal-family {
+    background: radial-gradient(circle, #9b59b6 0%, #8e44ad 100%);
+}
+
+.wax-seal-family::after {
+    content: '👨‍👩‍👧';
+}
+
+.wax-seal-friendship {
+    background: radial-gradient(circle, #f39c12 0%, #d68910 100%);
+}
+
+.wax-seal-friendship::after {
+    content: '🤝';
+}
+
+.wax-seal-dream {
+    background: radial-gradient(circle, #3498db 0%, #2980b9 100%);
+}
+
+.wax-seal-dream::after {
+    content: '✨';
+}
+
+.template-item[data-type="letter"][data-template="vintage"] {
+    background: var(--paper-cream);
+}
+
+.template-item[data-type="letter"][data-template="vintage"] .template-preview::before {
+    content: '';
+    display: block;
+    width: 100%;
+    height: 100%;
+    background-image: linear-gradient(#e8d8c8 1px, transparent 1px);
+    background-size: 100% 4px;
+}
+
+.template-item[data-type="letter"][data-template="aged"] {
+    background: var(--paper-aged);
+}
+
+.template-item[data-type="letter"][data-template="romantic"] {
+    background: var(--paper-pink);
+}
+
+.template-item[data-type="letter"][data-template="fresh"] {
+    background: var(--paper-green);
+}
+
+.template-item[data-type="letter"][data-template="calm"] {
+    background: var(--paper-blue);
+}
+
+.template-item[data-type="letter"][data-template="dreamy"] {
+    background: var(--paper-purple);
+}
+
+.template-item[data-type="letter"][data-template="minimal"] {
+    background: var(--paper-white);
+}
+
+.template-item[data-type="letter"][data-template="warm"] {
+    background: var(--paper-yellow);
+}
+
+.template-item[data-type="envelope"][data-template="classic"] {
+    background: linear-gradient(135deg, var(--envelope-brown) 0%, #c8b898 100%);
+}
+
+.template-item[data-type="envelope"][data-template="cream"] {
+    background: linear-gradient(135deg, var(--envelope-cream) 0%, #e8dcc8 100%);
+}
+
+.template-item[data-type="envelope"][data-template="blue"] {
+    background: linear-gradient(135deg, var(--envelope-blue) 0%, #a8b8c8 100%);
+}
+
+.template-item[data-type="envelope"][data-template="pink"] {
+    background: linear-gradient(135deg, var(--envelope-pink) 0%, #d8b8b8 100%);
+}
+
+.template-item[data-type="envelope"][data-template="green"] {
+    background: linear-gradient(135deg, var(--envelope-green) 0%, #a8c8a8 100%);
+}
+
+.template-item[data-type="stamp"][data-template="heart"] .template-preview {
+    color: var(--stamp-red);
+}
+
+.template-item[data-type="stamp"][data-template="star"] .template-preview {
+    color: var(--stamp-gold);
+}
+
+.template-item[data-type="stamp"][data-template="flower"] .template-preview {
+    color: #e8b4b8;
+}
+
+.template-item[data-type="stamp"][data-template="leaf"] .template-preview {
+    color: var(--stamp-green);
+}
+
+.template-item[data-type="stamp"][data-template="moon"] .template-preview {
+    color: var(--stamp-blue);
+}
+
+.template-item[data-type="stamp"][data-template="cloud"] .template-preview {
+    color: #87CEEB;
+}
+
+.template-item[data-type="stamp"][data-template="sun"] .template-preview {
+    color: #FFD700;
+}
+
+.template-item[data-type="stamp"][data-template="rainbow"] .template-preview {
+    background: linear-gradient(135deg, #FF6B6B, #4ECDC4, #45B7D1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.template-item[data-type="wax-seal"][data-template="rose"] .template-preview {
+    color: var(--wax-red);
+}
+
+.template-item[data-type="wax-seal"][data-template="love"] .template-preview {
+    color: #e74c3c;
+}
+
+.template-item[data-type="wax-seal"][data-template="gold"] .template-preview {
+    color: var(--wax-gold);
+}
+
+.template-item[data-type="wax-seal"][data-template="emerald"] .template-preview {
+    color: var(--wax-green);
+}
+
+.template-item[data-type="wax-seal"][data-template="sapphire"] .template-preview {
+    color: var(--wax-blue);
+}
+
+.template-item[data-type="wax-seal"][data-template="family"] .template-preview {
+    color: #9b59b6;
+}
+
+.template-item[data-type="wax-seal"][data-template="friendship"] .template-preview {
+    color: #f39c12;
+}
+
+.template-item[data-type="wax-seal"][data-template="dream"] .template-preview {
+    color: #3498db;
+}
+
+.envelope-preview[data-template="classic"] {
+    background: linear-gradient(135deg, var(--envelope-brown) 0%, #c8b898 100%);
+}
+
+.envelope-preview[data-template="cream"] {
+    background: linear-gradient(135deg, var(--envelope-cream) 0%, #e8dcc8 100%);
+}
+
+.envelope-preview[data-template="blue"] {
+    background: linear-gradient(135deg, var(--envelope-blue) 0%, #a8b8c8 100%);
+}
+
+.envelope-preview[data-template="pink"] {
+    background: linear-gradient(135deg, var(--envelope-pink) 0%, #d8b8b8 100%);
+}
+
+.envelope-preview[data-template="green"] {
+    background: linear-gradient(135deg, var(--envelope-green) 0%, #a8c8a8 100%);
+}
+
+.envelope-preview[data-template="classic"]::before {
+    background: linear-gradient(180deg, #c8b898 0%, #b8a888 100%);
+}
+
+.envelope-preview[data-template="cream"]::before {
+    background: linear-gradient(180deg, #e8dcc8 0%, #d8ccb8 100%);
+}
+
+.envelope-preview[data-template="blue"]::before {
+    background: linear-gradient(180deg, #a8b8c8 0%, #98a8b8 100%);
+}
+
+.envelope-preview[data-template="pink"]::before {
+    background: linear-gradient(180deg, #d8b8b8 0%, #c8a8a8 100%);
+}
+
+.envelope-preview[data-template="green"]::before {
+    background: linear-gradient(180deg, #a8c8a8 0%, #98b898 100%);
+}
+
+.stamp-preview[data-template="heart"] {
+    background: linear-gradient(135deg, var(--stamp-red) 0%, #a82020 100%);
+    content: '❤️';
+}
+
+.stamp-preview[data-template="star"] {
+    background: linear-gradient(135deg, var(--stamp-gold) 0%, #a87817 100%);
+    content: '⭐';
+}
+
+.stamp-preview[data-template="flower"] {
+    background: linear-gradient(135deg, #e8b4b8 0%, #c87878 100%);
+    content: '🌸';
+}
+
+.stamp-preview[data-template="leaf"] {
+    background: linear-gradient(135deg, var(--stamp-green) 0%, #1a7a3e 100%);
+    content: '🍃';
+}
+
+.stamp-preview[data-template="moon"] {
+    background: linear-gradient(135deg, var(--stamp-blue) 0%, #1a5a8a 100%);
+    content: '🌙';
+}
+
+.stamp-preview[data-template="cloud"] {
+    background: linear-gradient(135deg, #87CEEB 0%, #5BA0C8 100%);
+    content: '☁️';
+}
+
+.stamp-preview[data-template="sun"] {
+    background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+    content: '☀️';
+}
+
+.stamp-preview[data-template="rainbow"] {
+    background: linear-gradient(135deg, #FF6B6B 0%, #4ECDC4 50%, #45B7D1 100%);
+    content: '🌈';
+}
+
+.wax-seal-preview[data-template="rose"] {
+    background: radial-gradient(circle, var(--wax-red) 0%, var(--wax-burgundy) 100%);
+    content: '🌹';
+}
+
+.wax-seal-preview[data-template="love"] {
+    background: radial-gradient(circle, #e74c3c 0%, #c0392b 100%);
+    content: '💕';
+}
+
+.wax-seal-preview[data-template="gold"] {
+    background: radial-gradient(circle, #FFD700 0%, var(--wax-gold) 100%);
+    content: '✉️';
+}
+
+.wax-seal-preview[data-template="emerald"] {
+    background: radial-gradient(circle, var(--wax-green) 0%, #1a7a3e 100%);
+    content: '🌿';
+}
+
+.wax-seal-preview[data-template="sapphire"] {
+    background: radial-gradient(circle, var(--wax-blue) 0%, #1a5a8a 100%);
+    content: '💎';
+}
+
+.wax-seal-preview[data-template="family"] {
+    background: radial-gradient(circle, #9b59b6 0%, #8e44ad 100%);
+    content: '👨‍👩‍👧';
+}
+
+.wax-seal-preview[data-template="friendship"] {
+    background: radial-gradient(circle, #f39c12 0%, #d68910 100%);
+    content: '🤝';
+}
+
+.wax-seal-preview[data-template="dream"] {
+    background: radial-gradient(circle, #3498db 0%, #2980b9 100%);
+    content: '✨';
+}
+
+.letter-preview-content[data-template="vintage"] {
+    background: var(--paper-cream);
+    background-image: 
+        linear-gradient(90deg, transparent 79px, #e8d8c8 79px, #e8d8c8 81px, transparent 81px),
+        linear-gradient(#e8d8c8 1px, transparent 1px);
+    background-size: 100% 2em;
+    box-shadow: inset 0 0 50px rgba(0,0,0,0.05);
+}
+
+.letter-preview-content[data-template="aged"] {
+    background: var(--paper-aged);
+    background-image: 
+        radial-gradient(ellipse at 50% 50%, transparent 60%, rgba(139, 119, 85, 0.1) 100%),
+        linear-gradient(#d4c8a8 1px, transparent 1px);
+    background-size: 100% 2em;
+    box-shadow: inset 0 0 80px rgba(139, 119, 85, 0.2);
+}
+
+.letter-preview-content[data-template="romantic"] {
+    background: var(--paper-pink);
+    background-image: 
+        radial-gradient(circle at 10% 20%, rgba(212, 154, 159, 0.3) 0%, transparent 20%),
+        radial-gradient(circle at 90% 80%, rgba(212, 154, 159, 0.2) 0%, transparent 25%),
+        linear-gradient(#e8d8d8 1px, transparent 1px);
+    background-size: 100% 2em;
+}
+
+.letter-preview-content[data-template="fresh"] {
+    background: var(--paper-green);
+    background-image: 
+        radial-gradient(circle at 5% 15%, rgba(154, 212, 154, 0.2) 0%, transparent 15%),
+        radial-gradient(circle at 95% 85%, rgba(154, 212, 154, 0.2) 0%, transparent 20%),
+        linear-gradient(#c8e0c8 1px, transparent 1px);
+    background-size: 100% 2em;
+}
+
+.letter-preview-content[data-template="calm"] {
+    background: var(--paper-blue);
+    background-image: 
+        radial-gradient(circle at 15% 10%, rgba(154, 184, 212, 0.25) 0%, transparent 20%),
+        radial-gradient(circle at 85% 90%, rgba(154, 184, 212, 0.2) 0%, transparent 25%),
+        linear-gradient(#c8d4e0 1px, transparent 1px);
+    background-size: 100% 2em;
+}
+
+.letter-preview-content[data-template="dreamy"] {
+    background: var(--paper-purple);
+    background-image: 
+        radial-gradient(circle at 20% 20%, rgba(184, 154, 212, 0.2) 0%, transparent 18%),
+        radial-gradient(circle at 80% 80%, rgba(184, 154, 212, 0.15) 0%, transparent 22%),
+        linear-gradient(#d8c8e0 1px, transparent 1px);
+    background-size: 100% 2em;
+}
+
+.letter-preview-content[data-template="minimal"] {
+    background: var(--paper-white);
+    background-image: linear-gradient(#f0f0f0 1px, transparent 1px);
+    background-size: 100% 2em;
+}
+
+.letter-preview-content[data-template="warm"] {
+    background: var(--paper-yellow);
+    background-image: 
+        linear-gradient(45deg, transparent 48%, rgba(212, 184, 154, 0.1) 49%, rgba(212, 184, 154, 0.1) 51%, transparent 52%),
+        linear-gradient(#e8d8b8 1px, transparent 1px);
+    background-size: 20px 20px, 100% 2em;
+}
+
+.template-item[data-type="letter"][data-template="vintage"] .template-preview {
+    background: repeating-linear-gradient(
+        0deg,
+        var(--paper-cream),
+        var(--paper-cream) 4px,
+        #e8d8c8 4px,
+        #e8d8c8 5px
+    );
+}
+
+.template-item[data-type="letter"][data-template="aged"] .template-preview {
+    background: var(--paper-aged);
+    box-shadow: inset 0 0 20px rgba(139, 119, 85, 0.3);
+}
+
+.template-item[data-type="letter"][data-template="romantic"] .template-preview {
+    background: var(--paper-pink);
+}
+
+.template-item[data-type="letter"][data-template="fresh"] .template-preview {
+    background: var(--paper-green);
+}
+
+.template-item[data-type="letter"][data-template="calm"] .template-preview {
+    background: var(--paper-blue);
+}
+
+.template-item[data-type="letter"][data-template="dreamy"] .template-preview {
+    background: var(--paper-purple);
+}
+
+.template-item[data-type="letter"][data-template="minimal"] .template-preview {
+    background: var(--paper-white);
+    border: 1px solid #eee;
+}
+
+.template-item[data-type="letter"][data-template="warm"] .template-preview {
+    background: var(--paper-yellow);
+}
